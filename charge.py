@@ -88,3 +88,8 @@ def show():
         f"¥{selected_amount:,} をチャージする", type="primary", use_container_width=True
     ):
         confirm_charge_dialog(selected_amount, pay_method)
+
+    st.write("")
+    if st.button("🏠 ホームへ戻る", key="charge_back_home_bottom", use_container_width=True):
+      st.session_state.current_screen = "home"
+      st.rerun()
