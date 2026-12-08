@@ -323,3 +323,14 @@ elif current_page == "inv":
 
 elif current_page == "charge":
     charge.show()
+
+st.markdown(
+    """
+    <style>
+    header[data-testid="stHeader"] { display: none; }
+    #MainMenu { visibility: hidden; }
+    footer { visibility: hidden; }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)

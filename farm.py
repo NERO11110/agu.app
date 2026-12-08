@@ -88,7 +88,7 @@ def show():
     )
 
     photo_time = get_latest_snapshot()
-    st.caption(f"📷 定時カメラ更新: {photo_time}（スマホ最適化・縦カード表示）")
+    st.caption(f"📷 定時カメラ更新: {photo_time}")
 
     # スマホ幅（420px）で押しやすい1列縦積みカード
     for i in range(3):
