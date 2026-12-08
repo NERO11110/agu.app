@@ -25,12 +25,12 @@ def apply_custom_css():
     }
     
     .block-container {
-      padding-top: 1.5rem !important;
-      padding-bottom: 2.5rem !important;
-      padding-left: 1rem !important;
-      padding-right: 1rem !important;
-      max-width: 750px !important; /* ← ここを大きくする */
-      margin: 0 auto !important;
+        padding-top: 1.5rem !important;
+        padding-bottom: 2.5rem !important;
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+        max-width: 420px !important;
+        margin: 0 auto !important;
     }
 
     /* 所持コインカード */
