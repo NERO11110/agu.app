@@ -85,6 +85,8 @@ def show():
                             st.session_state.get("ミニトマト_seeds", 0),
                             st.session_state.get("いちご_seeds", 0),
                             st.session_state.get("サニーレタス_seeds", 0),
+                            st.session_state.get("バジル_seeds", 0),
+                            st.session_state.get("ベビーリーフ_seeds", 0),
                         )
 
                         st.success(f"{name} の種を購入しました！")

@@ -15,9 +15,20 @@ def init_db():
             coin INTEGER,
             tomato_seeds INTEGER,
             strawberry_seeds INTEGER,
-            lettuce_seeds INTEGER
+            lettuce_seeds INTEGER,
+            basil_seeds INTEGER DEFAULT 0,
+            babyleaf_seeds INTEGER DEFAULT 0
         )
     """)
+
+    # 既存のDBファイルにバジル・ベビーリーフの列がない場合は自動で追加する
+    c.execute("PRAGMA table_info(save_data)")
+    columns = [row[1] for row in c.fetchall()]
+    if "basil_seeds" not in columns:
+        c.execute("ALTER TABLE save_data ADD COLUMN basil_seeds INTEGER DEFAULT 0")
+    if "babyleaf_seeds" not in columns:
+        c.execute(
+            "ALTER TABLE save_data ADD COLUMN babyleaf_seeds INTEGER DEFAULT 0")
 
     c.execute("""
         CREATE TABLE IF NOT EXISTS farm_data (
@@ -29,7 +40,7 @@ def init_db():
 
     c.execute("SELECT COUNT(*) FROM save_data WHERE id = 1")
     if c.fetchone()[0] == 0:
-        c.execute("INSERT INTO save_data VALUES (1, 1000, 0, 0, 0)")
+        c.execute("INSERT INTO save_data VALUES (1, 1000, 0, 0, 0, 0, 0)")
 
     c.execute("SELECT COUNT(*) FROM farm_data WHERE id = 1")
     if c.fetchone()[0] == 0:
@@ -45,30 +56,54 @@ def load_data():
     conn = sqlite3.connect(DB_NAME)
     c = conn.cursor()
     c.execute(
-        "SELECT coin, tomato_seeds, strawberry_seeds, lettuce_seeds FROM save_data WHERE id = 1"
+        """
+        SELECT coin, tomato_seeds, strawberry_seeds, lettuce_seeds, basil_seeds, babyleaf_seeds 
+        FROM save_data WHERE id = 1
+        """
     )
     row = c.fetchone()
     conn.close()
     if row:
-        return row[0], row[1], row[2], row[3]
-    return 1000, 0, 0, 0
+        return (
+            row[0],
+            row[1] or 0,
+            row[2] or 0,
+            row[3] or 0,
+            row[4] or 0,
+            row[5] or 0,
+        )
+    return 1000, 0, 0, 0, 0, 0
 
 
 def get_coins():
-    coin, _, _, _ = load_data()
+    coin, _, _, _, _, _ = load_data()
     return coin
 
 
-def save_data(coin, tomato_seeds=0, strawberry_seeds=0, lettuce_seeds=0):
+def save_data(
+    coin,
+    tomato_seeds=0,
+    strawberry_seeds=0,
+    lettuce_seeds=0,
+    basil_seeds=0,
+    babyleaf_seeds=0,
+):
     conn = sqlite3.connect(DB_NAME)
     c = conn.cursor()
     c.execute(
         """
         UPDATE save_data 
-        SET coin = ?, tomato_seeds = ?, strawberry_seeds = ?, lettuce_seeds = ? 
+        SET coin = ?, tomato_seeds = ?, strawberry_seeds = ?, lettuce_seeds = ?, basil_seeds = ?, babyleaf_seeds = ?
         WHERE id = 1
-    """,
-        (coin, tomato_seeds, strawberry_seeds, lettuce_seeds),
+        """,
+        (
+            coin,
+            tomato_seeds,
+            strawberry_seeds,
+            lettuce_seeds,
+            basil_seeds,
+            babyleaf_seeds,
+        ),
     )
     conn.commit()
     conn.close()
@@ -107,7 +142,7 @@ def save_farm_data(farms, harvested_crops):
         UPDATE farm_data 
         SET farms_json = ?, harvested_crops_json = ? 
         WHERE id = 1
-    """,
+        """,
         (farms_json, harvested_crops_json),
     )
     conn.commit()

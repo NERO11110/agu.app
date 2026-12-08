@@ -31,13 +31,13 @@ if "tutorial_step" not in st.session_state:
     st.session_state.tutorial_step = 1
 
 if "coin" not in st.session_state:
-    coin, tomato, strawberry, lettuce = DB.load_data()
+    coin, tomato, strawberry, lettuce, basil, babyleaf = DB.load_data()
     st.session_state.coin = coin
     st.session_state["ミニトマト_seeds"] = tomato
     st.session_state["いちご_seeds"] = strawberry
     st.session_state["サニーレタス_seeds"] = lettuce
-    st.session_state["バジル_seeds"] = 0
-    st.session_state["ベビーリーフ_seeds"] = 0
+    st.session_state["バジル_seeds"] = basil
+    st.session_state["ベビーリーフ_seeds"] = babyleaf
 
 if "farms" not in st.session_state or "harvested_crops" not in st.session_state:
     farms, harvested_crops = DB.load_farm_data()

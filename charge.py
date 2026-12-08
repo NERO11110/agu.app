@@ -23,6 +23,8 @@ def confirm_charge_dialog(amount, pay_method):
                 st.session_state.get("ミニトマト_seeds", 0),
                 st.session_state.get("いちご_seeds", 0),
                 st.session_state.get("サニーレタス_seeds", 0),
+                st.session_state.get("バジル_seeds", 0),
+                st.session_state.get("ベビーリーフ_seeds", 0),
             )
 
             st.success(f"¥{amount:,} のチャージが完了しました！")
