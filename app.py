@@ -5,6 +5,7 @@ import shop
 import inv
 import charge
 import style
+import streamlit.components.v1 as components
 
 # ページ全体の初期設定
 st.set_page_config(
@@ -48,67 +49,198 @@ if "farms" not in st.session_state or "harvested_crops" not in st.session_state:
 
 
 # ---------------------------------------------------------
-# チュートリアル用ダイアログ（タブ切り替え版：チラつきゼロ）
+# チュートリアル用ダイアログ（チラつきゼロの紙芝居スライド版）
 # ---------------------------------------------------------
 @st.dialog("🌱 スマートアグリ ガイド")
 def show_tutorial_dialog():
-    tab1, tab2, tab3, tab4 = st.tabs(["① 概要", "② 買う", "③ 育てる", "④ 収穫"])
+    html_code = """
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #1E293B;
+            background: transparent;
+        }
+        .step-header {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #64748B;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #CBD5E1;
+            margin: 0 4px;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .dot.active {
+            background: #10B981;
+            transform: scale(1.25);
+        }
+        .slide {
+            display: none;
+            animation: fadeIn 0.2s ease;
+            min-height: 210px;
+        }
+        .slide.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(6px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.15rem;
+            color: #0F172A;
+        }
+        p {
+            margin: 0 0 10px 0;
+            font-size: 0.92rem;
+            line-height: 1.55;
+            color: #334155;
+        }
+        .box-green {
+            background: #ECFDF5;
+            border-left: 4px solid #10B981;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            color: #065F46;
+        }
+        .box-gray {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            line-height: 1.6;
+        }
+        .box-amber {
+            background: #FFFBEB;
+            border-left: 4px solid #F59E0B;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            color: #92400E;
+        }
+        .nav-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        button {
+            flex: 1;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid #CBD5E1;
+            background: #FFFFFF;
+            color: #334155;
+            transition: opacity 0.15s;
+        }
+        button:hover {
+            opacity: 0.85;
+        }
+        button.primary {
+            background: #10B981;
+            color: #FFFFFF;
+            border: none;
+        }
+        button:disabled {
+            opacity: 0.35;
+            cursor: default;
+        }
+    </style>
 
-    with tab1:
-        st.markdown("### 🏙️ スマホの中に、自分だけの農園を")
-        st.write("「スマートアグリ」は、都市にいながら**実際のスマートコンテナ農園**と繋がり、野菜づくりを楽しめる次世代農業アプリです。")
-        st.markdown(
-            """
-            <div style="background-color: #ECFDF5; border-left: 4px solid #10B981; padding: 12px 14px; border-radius: 8px; margin: 12px 0;">
-                <div style="font-weight: 700; color: #065F46; margin-bottom: 4px;">🎁 初回スタート特典！</div>
-                <div style="font-size: 0.9rem; color: #047857;">今なら <b>1,000 yen</b> 分のコインをプレゼント中！上のタブをタップして使い方を見てみましょう。</div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+    <div class="step-header">
+        <span class="dot active" id="dot-0"></span>
+        <span class="dot" id="dot-1"></span>
+        <span class="dot" id="dot-2"></span>
+        <span class="dot" id="dot-3"></span>
+        <span style="margin-left: 8px;" id="step-label">1 / 4</span>
+    </div>
 
-    with tab2:
-        st.markdown("### 🛒 1. ショップで種を選ぼう")
-        st.write("市場価格より**約10%お得**な特別価格で、5種類の野菜の種（苗）を購入できます。")
-        st.markdown(
-            """
-            <div style="background-color: #F8FAFC; border: 1px solid #E2E8F0; padding: 12px 14px; border-radius: 10px; margin: 10px 0; font-size: 0.9rem;">
-                🍅 <b>ミニトマト</b>：甘くて美味しい定番<br>
-                🍓 <b>いちご</b>：コンテナ制御に最適<br>
-                🥬 <b>サニーレタス</b>：シャキシャキ食感<br>
-                🌿 <b>バジル</b>：摘みたての豊かな香り<br>
-                🥗 <b>ベビーリーフ</b>：短期間で育つ初心者向け
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-        st.caption("※ コインが足りなくなったら「💳 チャージ」からいつでも追加できます。")
+    <!-- Step 1 -->
+    <div class="slide active" id="slide-0">
+        <h3>🏙️ スマホの中に、自分だけの農園を</h3>
+        <p>「スマートアグリ」は、都市にいながら<b>実際のスマートコンテナ農園</b>と繋がり、野菜づくりを楽しめる農業アプリです。</p>
+        <div class="box-green">
+            <b>🎁 初回スタート特典！</b><br>
+            今なら <b>1,000 yen</b> 分のコインをプレゼント中！まずは好きな野菜の種を買ってみましょう。
+        </div>
+    </div>
 
-    with tab3:
-        st.markdown("### 🌾 2. ファームでお世話＆観察")
-        st.write("「🌾 ファーム」には **3つの栽培区画** があります。種を植えると時間経過でリアルに成長します！")
-        st.markdown(
-            """
-            - **📷 定時カメラ監視**：1日4回更新されるカメラで育ち具合をチェック！
-            - **💧 自動給水ボタン**：土壌が乾いたらワンタップで遠隔水やり。
-            - **🛠️ デバッグ機能**：発表・デモ時は画面右上の `🛠️ デバッグ` から一瞬で成長度100%にできます。
-            """
-        )
+    <!-- Step 2 -->
+    <div class="slide" id="slide-1">
+        <h3>🛒 1. ショップで種を選ぼう</h3>
+        <p>市場価格より<b>約10%お得</b>な特別価格で、5種類の野菜の種を購入できます。</p>
+        <div class="box-gray">
+            🍅 <b>ミニトマト</b> / 🍓 <b>いちご</b><br>
+            🥬 <b>サニーレタス</b> / 🌿 <b>バジル</b><br>
+            🥗 <b>ベビーリーフ</b>（初心者向け）
+        </div>
+    </div>
 
-    with tab4:
-        st.markdown("### 🎒 3. 収穫＆リアル受け取り！")
-        st.write("成長度が **100%** になったら「✂️ 収穫」をタップ！収穫した野菜は「🎒 もちもの」に入ります。")
-        st.markdown(
-            """
-            <div style="background-color: #FFFBEB; border-left: 4px solid #F59E0B; padding: 12px 14px; border-radius: 8px; margin: 12px 0;">
-                <div style="font-weight: 700; color: #92400E; margin-bottom: 4px;">🔑 現地入場パスワード発行</div>
-                <div style="font-size: 0.9rem; color: #B45309;">育てた野菜は、もちもの画面から<b>入場パスワード</b>を発行して、実際のスマートコンテナ農園で受け取ることができます！</div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+    <!-- Step 3 -->
+    <div class="slide" id="slide-2">
+        <h3>🌾 2. ファームでお世話＆観察</h3>
+        <p><b>3つの栽培区画</b>に種を植えると、時間経過でリアルに成長します。</p>
+        <div class="box-gray">
+            📷 <b>定時カメラ</b>：1日4回の写真で成長を確認<br>
+            💧 <b>自動給水</b>：土が乾いたらワンタップで給水<br>
+            🛠️ <b>デバッグ機能</b>：デモ時は右上のデバッグから一瞬で100%にできます
+        </div>
+    </div>
 
-    st.write("")
+    <!-- Step 4 -->
+    <div class="slide" id="slide-3">
+        <h3>🎒 3. 収穫＆リアル受け取り！</h3>
+        <p>成長度が <b>100%</b> になったら「✂️ 収穫」をタップ！集めた野菜は「🎒 もちもの」に入ります。</p>
+        <div class="box-amber">
+            <b>🔑 現地入場パスワード発行</b><br>
+            もちもの画面からパスワードを発行すると、実際のコンテナ農園で野菜を受け取れます！
+        </div>
+    </div>
+
+    <div class="nav-row">
+        <button id="prev-btn" onclick="changeSlide(-1)" disabled>← 戻る</button>
+        <button id="next-btn" class="primary" onclick="changeSlide(1)">次へ →</button>
+    </div>
+
+    <script>
+        let current = 0;
+        const total = 4;
+
+        function changeSlide(dir) {
+            document.getElementById("slide-" + current).classList.remove("active");
+            document.getElementById("dot-" + current).classList.remove("active");
+
+            current += dir;
+
+            document.getElementById("slide-" + current).classList.add("active");
+            document.getElementById("dot-" + current).classList.add("active");
+            document.getElementById("step-label").innerText = (current + 1) + " / " + total;
+
+            document.getElementById("prev-btn").disabled = (current === 0);
+            const nextBtn = document.getElementById("next-btn");
+            if (current === total - 1) {
+                nextBtn.style.visibility = "hidden";
+            } else {
+                nextBtn.style.visibility = "visible";
+            }
+        }
+    </script>
+    """
+    components.html(html_code, height=325)
+
     if st.button("🌱 はじめる！（閉じる）", type="primary", use_container_width=True):
         st.session_state.tutorial_done = True
         st.session_state.show_tutorial = False
