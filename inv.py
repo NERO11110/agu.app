@@ -8,7 +8,7 @@ def show():
         st.session_state.current_screen = "home"
         st.rerun()
 
-    st.markdown("<h3 style='margin-top: 10px;'>🎒 収穫物インベントリ（マイバッグ）</h3>",
+    st.markdown("<h3 style='margin-top: 10px;'>🎒 収穫物インベントリ</h3>",
                 unsafe_allow_html=True)
     st.write("ここであなたが育てて収穫した作物を確認できます。")
 
