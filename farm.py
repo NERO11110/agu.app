@@ -70,7 +70,7 @@ def show():
 
     photo_time = get_latest_snapshot()
     st.markdown(
-        "<div style='font-size: 1.8rem !important; font-weight: 700; margin-bottom: 8px;'>🪴 栽培・定時監視エリア（3区画）</div>",
+        "<div style='font-size: 32px !important; font-weight: 700; margin-bottom: 8px;'>🪴 栽培・定時監視エリア（3区画）</div>",
         unsafe_allow_html=True,
     )
     st.caption(f"📷 定時カメラ更新: {photo_time} (時間経過により作物が自然生長します)")
