@@ -327,9 +327,30 @@ elif current_page == "charge":
 st.markdown(
     """
     <style>
-    header[data-testid="stHeader"] { display: none; }
-    #MainMenu { visibility: hidden; }
-    footer { visibility: hidden; }
+    /* 上部のヘッダー・Deploy・メニューを非表示 */
+    header[data-testid="stHeader"],
+    .stAppDeployButton,
+    #MainMenu {
+        display: none !important;
+        visibility: hidden !important;
+    }
+
+    /* 下部のフッター・Streamlit Cloudの王冠バッジなどを非表示 */
+    footer,
+    div[data-testid="stStatusWidget"],
+    div[data-testid="stDecoration"],
+    .viewerBadge_container__r5tak,
+    .viewerBadge_link__qRIco,
+    [class^="viewerBadge_"] {
+        display: none !important;
+        visibility: hidden !important;
+    }
+
+    /* 上部の余白を詰める */
+    .block-container {
+        padding-top: 1rem !important;
+        padding-bottom: 2rem !important;
+    }
     </style>
     """,
     unsafe_allow_html=True,
