@@ -69,7 +69,10 @@ def show():
     )
 
     photo_time = get_latest_snapshot()
-    st.markdown("### 🪴 栽培・定時監視エリア（3区画）")
+    st.markdown(
+        "<h4 style='font-size: 1.05rem; margin-bottom: 4px;'>🪴 栽培・定時監視エリア（3区画）</h4>",
+        unsafe_allow_html=True,
+    )
     st.caption(f"📷 定時カメラ更新: {photo_time} (時間経過により作物が自然生長します)")
 
     cols = st.columns(3)
