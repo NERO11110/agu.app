@@ -46,67 +46,96 @@ if "farms" not in st.session_state or "harvested_crops" not in st.session_state:
 
 
 # ---------------------------------------------------------
-# チュートリアル用ダイアログ（3ステップ紙芝居）
+# チュートリアル用ダイアログ（4ステップ充実版）
 # ---------------------------------------------------------
-@st.dialog("🌱 スマートアグリの使い方")
+@st.dialog("🌱 スマートアグリ ガイド")
 def show_tutorial_dialog():
     step = st.session_state.tutorial_step
+    total_steps = 4
+
+    # ステップ進行インジケーター（● ● ○ ○）
+    dots = " ".join(
+        ["🟢" if i == step else "⚪" for i in range(1, total_steps + 1)])
+    st.markdown(
+        f"<div style='text-align: center; font-size: 0.9rem; margin-bottom: 12px;'>{dots} <span style='color: #64748B; font-weight: 600;'>Step {step} / {total_steps}</span></div>",
+        unsafe_allow_html=True,
+    )
 
     if step == 1:
-        st.markdown("#### 1 / 3：スマートアグリとは？")
-        st.write("スマホからコンテナ内の野菜を育てて、収穫を楽しめるスマート農業アプリです。")
-        st.info("🎁 まずは初期プレゼントの **1,000 yen** を使って、野菜づくりを始めてみましょう！")
+        st.markdown("### 🏙️ スマホの中に、自分だけの農園を")
+        st.write("「スマートアグリ」は、都市にいながら**実際のスマートコンテナ農園**と繋がり、野菜づくりを楽しめる次世代農業アプリです。")
+        st.markdown(
+            """
+            <div style="background-color: #ECFDF5; border-left: 4px solid #10B981; padding: 12px 14px; border-radius: 8px; margin: 12px 0;">
+                <div style="font-weight: 700; color: #065F46; margin-bottom: 4px;">🎁 初回スタート特典！</div>
+                <div style="font-size: 0.9rem; color: #047857;">今なら <b>1,000 yen</b> 分のコインをプレゼント中！まずは好きな野菜の種を買ってみましょう。</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
-        st.write("")
-        col1, col2 = st.columns(2)
-        with col1:
+    elif step == 2:
+        st.markdown("### 🛒 1. ショップで種を選ぼう")
+        st.write("市場価格より**約10%お得**な特別価格で、5種類の野菜の種（苗）を購入できます。")
+        st.markdown(
+            """
+            <div style="background-color: #F8FAFC; border: 1px solid #E2E8F0; padding: 12px 14px; border-radius: 10px; margin: 10px 0; font-size: 0.9rem;">
+                🍅 <b>ミニトマト</b>：甘くて美味しい定番<br>
+                🍓 <b>いちご</b>：コンテナ制御に最適<br>
+                🥬 <b>サニーレタス</b>：シャキシャキ食感<br>
+                🌿 <b>バジル</b>：摘みたての豊かな香り<br>
+                🥗 <b>ベビーリーフ</b>：短期間で育つ初心者向け
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        st.caption("※ コインが足りなくなったら「💳 チャージ」からいつでも追加できます。")
+
+    elif step == 3:
+        st.markdown("### 🌾 2. ファームでお世話＆観察")
+        st.write("「🌾 ファーム」には **3つの栽培区画** があります。購入した種を植えると、時間経過でリアルに成長します！")
+        st.markdown(
+            """
+            - **📷 定時カメラ監視**：1日4回更新されるカメラで育ち具合をチェック！
+            - **💧 自動給水ボタン**：土壌が乾いたらワンタップで遠隔水やり。
+            - **🛠️ デバッグ機能**：発表・デモ時は画面右上の `🛠️ デバッグ` から一瞬で成長度100%にできます。
+            """
+        )
+
+    elif step == 4:
+        st.markdown("### 🎒 3. 収穫＆リアル受け取り！")
+        st.write("成長度が **100%** になったら「✂️ 収穫」ボタンをタップ！収穫した野菜は「🎒 もちもの」にストックされます。")
+        st.markdown(
+            """
+            <div style="background-color: #FFFBEB; border-left: 4px solid #F59E0B; padding: 12px 14px; border-radius: 8px; margin: 12px 0;">
+                <div style="font-weight: 700; color: #92400E; margin-bottom: 4px;">🔑 現地入場パスワード発行</div>
+                <div style="font-size: 0.9rem; color: #B45309;">育てた野菜は、もちもの画面から<b>入場パスワード</b>を発行して、実際のスマートコンテナ農園で受け取ることができます！</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    st.write("")
+    # ナビゲーションボタン（1ページ目はスキップ/次へ、最終ページは戻る/はじめる！）
+    col1, col2 = st.columns(2)
+    with col1:
+        if step == 1:
             if st.button("スキップ", use_container_width=True):
                 st.session_state.tutorial_done = True
                 st.session_state.tutorial_step = 1
                 st.rerun()
-        with col2:
-            if st.button("次へ →", type="primary", use_container_width=True):
-                st.session_state.tutorial_step = 2
-                st.rerun()
-
-    elif step == 2:
-        st.markdown("#### 2 / 3：野菜を育てる流れ")
-        st.markdown(
-            """
-            1. **🛒 ショップ**：コインで好きな野菜の種を買う
-            2. **🌾 ファーム**：3つの区画に種を植える
-            3. **💧 お世話**：時間経過で成長！土が乾いたら給水
-            """
-        )
-
-        st.write("")
-        col1, col2 = st.columns(2)
-        with col1:
+        else:
             if st.button("← 戻る", use_container_width=True):
-                st.session_state.tutorial_step = 1
+                st.session_state.tutorial_step -= 1
                 st.rerun()
-        with col2:
+
+    with col2:
+        if step < total_steps:
             if st.button("次へ →", type="primary", use_container_width=True):
-                st.session_state.tutorial_step = 3
+                st.session_state.tutorial_step += 1
                 st.rerun()
-
-    elif step == 3:
-        st.markdown("#### 3 / 3：収穫とコインチャージ")
-        st.markdown(
-            """
-            - **✂️ 収穫**：成長度が **100%** になったら収穫！集めた野菜は **「🎒 もちもの」** で確認できます。
-            - **💳 チャージ**：コインが足りなくなったら、いつでもチャージして追加できます。
-            """
-        )
-
-        st.write("")
-        col1, col2 = st.columns(2)
-        with col1:
-            if st.button("← 戻る", use_container_width=True):
-                st.session_state.tutorial_step = 2
-                st.rerun()
-        with col2:
-            if st.button("はじめる！", type="primary", use_container_width=True):
+        else:
+            if st.button("🌱 はじめる！", type="primary", use_container_width=True):
                 st.session_state.tutorial_done = True
                 st.session_state.tutorial_step = 1
                 st.rerun()
