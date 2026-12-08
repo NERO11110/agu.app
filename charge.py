@@ -78,9 +78,9 @@ def show():
         st.write("")
         col_card1, col_card2 = st.columns(2)
         with col_card1:
-            st.text_input("カード番号", "•••• •••• •••• 1234")
+            st.text_input("カード番号（デモ用）", "•••• •••• •••• 1234", disabled=True)
         with col_card2:
-            st.text_input("有効期限 / CVC", "12/28  123")
+            st.text_input("有効期限 / CVC", "12/28  123", disabled=True)
 
     st.write("")
 
