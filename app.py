@@ -27,6 +27,8 @@ if "current_screen" not in st.session_state:
 # チュートリアル管理用の状態
 if "tutorial_done" not in st.session_state:
     st.session_state.tutorial_done = False  # 初回は未完了(False)にする
+if "show_tutorial" not in st.session_state:
+    st.session_state.show_tutorial = True   # 初回起動時は開いた状態にする
 if "tutorial_step" not in st.session_state:
     st.session_state.tutorial_step = 1
 
@@ -122,6 +124,7 @@ def show_tutorial_dialog():
         if step == 1:
             if st.button("スキップ", use_container_width=True):
                 st.session_state.tutorial_done = True
+                st.session_state.show_tutorial = False
                 st.session_state.tutorial_step = 1
                 st.rerun()
         else:
@@ -137,6 +140,7 @@ def show_tutorial_dialog():
         else:
             if st.button("🌱 はじめる！", type="primary", use_container_width=True):
                 st.session_state.tutorial_done = True
+                st.session_state.show_tutorial = False
                 st.session_state.tutorial_step = 1
                 st.rerun()
 
@@ -147,8 +151,8 @@ current_page = st.session_state.current_screen
 # メイン画面（ホーム：1x4 横長カードレイアウト）
 # ---------------------------------------------------------
 if current_page == "home":
-    # 初回起動時のみ自動でチュートリアルを開く
-    if not st.session_state.tutorial_done:
+    # show_tutorial が True の間はダイアログを表示し続ける
+    if st.session_state.show_tutorial:
         show_tutorial_dialog()
 
     st.markdown(
@@ -198,7 +202,8 @@ if current_page == "home":
     # いつでもチュートリアルを見返せるボタン
     if st.button("❓ 使い方ガイドを見る", use_container_width=True, key="open_tutorial"):
         st.session_state.tutorial_step = 1
-        show_tutorial_dialog()
+        st.session_state.show_tutorial = True
+        st.rerun()
 
 # ---------------------------------------------------------
 # サブ画面へのルーティング処理
