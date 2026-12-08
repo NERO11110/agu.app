@@ -21,7 +21,7 @@ def init_db():
         )
     """)
 
-    # 既存のDBファイルにバジル・ベビーリーフの列がない場合は自動で追加する
+    # 既存DBへの自動列追加（マイグレーション）
     c.execute("PRAGMA table_info(save_data)")
     columns = [row[1] for row in c.fetchall()]
     if "basil_seeds" not in columns:
