@@ -44,67 +44,18 @@ def apply_custom_css():
     }
 
     /* ========================================================
-       ★ ボタン部分を【完全な正方形（1:1）】に強制するCSS (修正版)
+       ★ ホーム画面の 1x4 メニューボタン用デザイン
        ======================================================== */
-    /* ラッパーおよびボタン要素の高さ・余白制限を完全解除 */
-    div[data-testid="stColumn"] div[data-testid="stButton"],
-    div[data-testid="stColumn"] div[data-testid="stButton"] > button {
-        width: 100% !important;
-        height: auto !important;
-        min-height: 0 !important;
-        max-height: none !important;
+    div[class*="st-key-nav_"] button {
+        height: 68px !important;
+        border-radius: 18px !important;
+        margin-bottom: 6px !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04) !important;
     }
 
-    /* ボタン要素本体：aspect-ratio と padding で正方形化 */
-    div[data-testid="stColumn"] button[aria-label] {
-        aspect-ratio: 1 / 1 !important;
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: center !important;
-        align-items: center !important;
-        background-color: #FFFFFF !important;
-        border: 1px solid #E2E8F0 !important;
-        border-radius: 20px !important;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03) !important;
-        transition: all 0.2s ease !important;
-        padding: 8px !important;
-        box-sizing: border-box !important;
-    }
-
-    /* ボタン内部コンテナの高さを自動にし、テキスト中央配置を邪魔させない */
-    div[data-testid="stColumn"] button[aria-label] > div {
-        height: auto !important;
-        min-height: 0 !important;
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: center !important;
-        justify-content: center !important;
-    }
-
-    /* ボタン内部のテキスト要素 */
-    div[data-testid="stColumn"] button[aria-label] div,
-    div[data-testid="stColumn"] button[aria-label] p {
+    div[class*="st-key-nav_"] button p {
         font-size: 1.15rem !important;
         font-weight: 800 !important;
-        color: #0F172A !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        line-height: 1.3 !important;
-        white-space: pre-wrap !important;
-        text-align: center !important;
-    }
-
-    /* ホバー時の挙動 */
-    div[data-testid="stColumn"] button[aria-label]:hover {
-        border-color: #10B981 !important;
-        background-color: #FFFFFF !important;
-        transform: translateY(-2px) !important;
-        box-shadow: 0 8px 18px rgba(16, 185, 129, 0.12) !important;
-    }
-
-    div[data-testid="stColumn"] button[aria-label]:hover div,
-    div[data-testid="stColumn"] button[aria-label]:hover p {
-        color: #10B981 !important;
     }
 
     /* テキスト入力フォーム */
@@ -122,6 +73,7 @@ def apply_custom_css():
     div[data-testid="stNotification"] {
         border-radius: 14px !important;
     }
+
     /* ========================================================
        ★ サブ画面（ファーム・ショップなど）の通常ボタンを白に統一
        ======================================================== */

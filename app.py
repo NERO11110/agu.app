@@ -41,7 +41,7 @@ if "farms" not in st.session_state or "harvested_crops" not in st.session_state:
 current_page = st.session_state.current_screen
 
 # ---------------------------------------------------------
-# メイン画面（ホーム：2x2正方形カードレイアウト）
+# メイン画面（ホーム：1x4 横長カードレイアウト）
 # ---------------------------------------------------------
 if current_page == "home":
     st.markdown("<h1 style='text-align: center; margin-bottom: 24px; font-size: 1.8rem;'>🌱 スマートアグリ</h1>",
@@ -68,89 +68,22 @@ if current_page == "home":
         unsafe_allow_html=True,
     )
 
-    # 正方形ボタン用スタイル注入
-    st.markdown(
-        """
-        <style>
-        /* PC・タブレットサイズ（画面幅 768px 以上）のみ正方形を適用 */
-        @media (min-width: 768px) {
-            div[data-testid="stColumn"] div[data-testid="stButton"] {
-                width: 100% !important;
-                height: auto !important;
-            }
+    # 1x4 横長カードボタン配置（改行 \n をスペースに変更）
+    if st.button("🌾  ファーム", use_container_width=True, key="nav_farm"):
+        st.session_state.current_screen = "farm"
+        st.rerun()
 
-            div[data-testid="stColumn"] div[data-testid="stButton"] > button {
-                width: 100% !important;
-                aspect-ratio: 1 / 1 !important; /* 正方形化 */
-                height: auto !important;
-                min-height: 0 !important;
-                max-height: none !important;
-                background-color: #FFFFFF !important;
-                border: 1px solid #E2E8F0 !important;
-                border-radius: 24px !important;
-                box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04) !important;
-                display: flex !important;
-                flex-direction: column !important;
-                justify-content: center !important;
-                align-items: center !important;
-                padding: 0 !important;
-                transition: all 0.2s ease-in-out !important;
-            }
+    if st.button("🛒  ショップ", use_container_width=True, key="nav_shop"):
+        st.session_state.current_screen = "shop"
+        st.rerun()
 
-            div[data-testid="stColumn"] div[data-testid="stButton"] > button:hover {
-                border-color: #10B981 !important;
-                background-color: #FFFFFF !important;
-                transform: translateY(-3px) !important;
-                box-shadow: 0 10px 24px rgba(16, 185, 129, 0.15) !important;
-            }
+    if st.button("🎒  もちもの", use_container_width=True, key="nav_inv"):
+        st.session_state.current_screen = "inv"
+        st.rerun()
 
-            div[data-testid="stColumn"] div[data-testid="stButton"] > button div[data-testid="stMarkdownContainer"] {
-                height: auto !important;
-                min-height: 0 !important;
-            }
-
-            div[data-testid="stColumn"] div[data-testid="stButton"] > button p {
-                font-size: 1.25rem !important;
-                font-weight: 800 !important;
-                color: #0F172A !important;
-                margin: 0 !important;
-                line-height: 1.4 !important;
-                text-align: center !important;
-                white-space: pre-line !important;
-            }
-
-            div[data-testid="stColumn"] div[data-testid="stButton"] > button:hover p {
-                color: #10B981 !important;
-            }
-        }
-        </style>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    # 2x2 正方形カード配置
-    col1, col2 = st.columns(2)
-    with col1:
-        if st.button("🌾\nファーム", use_container_width=True, key="nav_farm"):
-            st.session_state.current_screen = "farm"
-            st.rerun()
-
-        st.write("")  # 上下カード間隔
-
-        if st.button("🛒\nショップ", use_container_width=True, key="nav_shop"):
-            st.session_state.current_screen = "shop"
-            st.rerun()
-
-    with col2:
-        if st.button("🎒\nもちもの", use_container_width=True, key="nav_inv"):
-            st.session_state.current_screen = "inv"
-            st.rerun()
-
-        st.write("")  # 上下カード間隔
-
-        if st.button("💳\nチャージ", use_container_width=True, key="nav_charge"):
-            st.session_state.current_screen = "charge"
-            st.rerun()
+    if st.button("💳  チャージ", use_container_width=True, key="nav_charge"):
+        st.session_state.current_screen = "charge"
+        st.rerun()
 
 # ---------------------------------------------------------
 # サブ画面へのルーティング処理
