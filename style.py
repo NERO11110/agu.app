@@ -2,8 +2,8 @@ import streamlit as st
 
 
 def apply_custom_css():
-    st.markdown(
-        """
+  st.markdown(
+      """
     <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 
     <style>
@@ -111,7 +111,18 @@ def apply_custom_css():
     div[data-testid="stButton"] > button:disabled p {
         color: #94A3B8 !important;
     }
+
+    div[data-testid="stDialog"] h2,
+    div[role="dialog"] h2 {
+      font-size: 1.15rem !important; /* 文字サイズを小さく調整（お好みで 1.05rem〜1.2rem に変更） */
+      white-space: nowrap !important; /* 強制的に1行に収める */
+      line-height: 1.4 !important;
+    }
+
+    div[data-testid="stDialog"] > div > div {
+      padding: 1.2rem 1rem !important;
+    }
     </style>
     """,
-        unsafe_allow_html=True,
-    )
+      unsafe_allow_html=True,
+  )
